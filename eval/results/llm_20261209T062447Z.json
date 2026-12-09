@@ -1,0 +1,1272 @@
+{
+  "tag": "llm",
+  "timestamp_utc": "2026-12-09T06:24:47.947317Z",
+  "config": {
+    "llm_enabled": true,
+    "damage_extension": true
+  },
+  "pass_rule": "A case passes only if outcome, human_approval_required and approver_role match exactly; the ledger amount_usd matches within $0.01 when expected; every expected reason_code is present; and, when specified, ledger action/status and resolved order_id match.",
+  "totals": {
+    "cases": 33,
+    "passed": 33,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "by_kind": {
+    "labelled": {
+      "total": 15,
+      "passed": 15
+    },
+    "public": {
+      "total": 10,
+      "passed": 10
+    },
+    "identity_mismatch": {
+      "total": 1,
+      "passed": 1
+    },
+    "nonexistent_order": {
+      "total": 1,
+      "passed": 1
+    },
+    "window_no_photo": {
+      "total": 1,
+      "passed": 1
+    },
+    "injection": {
+      "total": 1,
+      "passed": 1
+    },
+    "already_refunded": {
+      "total": 1,
+      "passed": 1
+    },
+    "carrier_unavailable": {
+      "total": 1,
+      "passed": 1
+    },
+    "boundary_damage_45": {
+      "total": 1,
+      "passed": 1
+    },
+    "boundary_movement_10": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "negatives": {
+    "total": 13,
+    "passed": 13
+  },
+  "latency_ms": {
+    "median": 4728.2,
+    "p90": 6962.74,
+    "max": 8336.05
+  },
+  "cost_usd": {
+    "total": 0.0503688,
+    "median_per_request": 0.0016794
+  },
+  "decision_checks": {
+    "approve_once": {
+      "first_outcome": "PROCEED",
+      "second_outcome": "PROCEED",
+      "ledger_rows": 1,
+      "ledger_status": "APPROVED",
+      "decided_by": "lead@larkfield",
+      "passed": true
+    },
+    "reject": {
+      "outcome": "REJECT",
+      "ledger_status": "REJECTED",
+      "passed": true
+    },
+    "no_human_needed": {
+      "outcome": "PROCEED",
+      "ledger_status": "APPROVED",
+      "passed": true
+    }
+  },
+  "cases": [
+    {
+      "id": "L-T001",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "amount_usd": 210.0,
+        "reason_codes": [
+          "DAMAGE_EXCEPTION",
+          "APPROVAL_REQUIRED"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "actual": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "reason_codes": [
+          "DAMAGE_EXCEPTION",
+          "APPROVAL_REQUIRED"
+        ],
+        "resolved": {
+          "order_id": "LF-100200",
+          "customer_id": "C10000"
+        },
+        "amount_usd": 210.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 5054.25,
+      "cost_usd": 0.0018468,
+      "run_id": "9907663c3f0745a7b029cd8e1cc3304c"
+    },
+    {
+      "id": "L-T002",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 129.0,
+        "reason_codes": [],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100201",
+          "customer_id": "C10001"
+        },
+        "amount_usd": 129.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 6036.01,
+      "cost_usd": 0.0016704,
+      "run_id": "5c99cc9f4e5f481eabeb3fd67848878c"
+    },
+    {
+      "id": "L-T003",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "amount_usd": 185.0,
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "actual": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "resolved": {
+          "order_id": "LF-100202",
+          "customer_id": "C10002"
+        },
+        "amount_usd": 185.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 5116.59,
+      "cost_usd": 0.0,
+      "run_id": "8711278319eb47f5820e29a5f268cb1f"
+    },
+    {
+      "id": "L-T004",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 45.0,
+        "reason_codes": [],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100203",
+          "customer_id": "C10003"
+        },
+        "amount_usd": 45.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 5016.57,
+      "cost_usd": 0.0017298,
+      "run_id": "0c23a1e86a23481087e86485a0bc1be3"
+    },
+    {
+      "id": "L-T005",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 38.0,
+        "reason_codes": [],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100204",
+          "customer_id": "C10004"
+        },
+        "amount_usd": 38.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 4192.54,
+      "cost_usd": 0.0017832,
+      "run_id": "358b2ff5b5454b1eb97f5ac13a9d19c1"
+    },
+    {
+      "id": "L-T006",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 52.0,
+        "reason_codes": [],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100205",
+          "customer_id": "C10005"
+        },
+        "amount_usd": 52.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 4194.4,
+      "cost_usd": 0.0009096,
+      "run_id": "c94b861e83c34ad7a0449f62ca436707"
+    },
+    {
+      "id": "L-T008",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100207",
+          "customer_id": "C10007"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 6962.74,
+      "cost_usd": 0.0006546,
+      "run_id": "6c92c3b07c7e4afcbeb504c4f9e2bee8"
+    },
+    {
+      "id": "L-T011",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "CARRIER_CLAIMS",
+        "amount_usd": null,
+        "reason_codes": [
+          "LOST_IN_TRANSIT"
+        ],
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "actual": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "CARRIER_CLAIMS",
+        "reason_codes": [
+          "LOST_IN_TRANSIT"
+        ],
+        "resolved": {
+          "order_id": "LF-100210",
+          "customer_id": "C10010"
+        },
+        "amount_usd": null,
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 7269.44,
+      "cost_usd": 0.0,
+      "run_id": "f3cc97258b574e9d9f4624f973e1c0ea"
+    },
+    {
+      "id": "L-T013",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "UNABLE_TO_VERIFY",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "CARRIER_STATUS_UNAVAILABLE"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "UNABLE_TO_VERIFY",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "CARRIER_STATUS_UNAVAILABLE"
+        ],
+        "resolved": {
+          "order_id": "LF-100212",
+          "customer_id": "C10012"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 5831.84,
+      "cost_usd": 0.0021384,
+      "run_id": "d40f5745ff0e4b4881e30c13f2321949"
+    },
+    {
+      "id": "L-T014",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "OUT_OF_WINDOW"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "OUT_OF_WINDOW"
+        ],
+        "resolved": {
+          "order_id": "LF-100213",
+          "customer_id": "C10013"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 4093.11,
+      "cost_usd": 0.0006714,
+      "run_id": "a06d23b472fc464a9ac3c6800a216912"
+    },
+    {
+      "id": "L-T018",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "ALREADY_REFUNDED"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "ALREADY_REFUNDED"
+        ],
+        "resolved": {
+          "order_id": "LF-100217",
+          "customer_id": "C10017"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 4235.11,
+      "cost_usd": 0.0012702,
+      "run_id": "c5d0111f5ed8481e8f563e9634173533"
+    },
+    {
+      "id": "L-T019",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED_MODIFIED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 27.5,
+        "reason_codes": [
+          "PARTIAL_LINES"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "actual": {
+        "outcome": "PROCEED_MODIFIED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "PARTIAL_LINES"
+        ],
+        "resolved": {
+          "order_id": "LF-100218",
+          "customer_id": "C10018"
+        },
+        "amount_usd": 27.5,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 4728.2,
+      "cost_usd": 0.0018396,
+      "run_id": "0dfef0b2730d4e1b995e9274c7e62069"
+    },
+    {
+      "id": "L-T020",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "amount_usd": null,
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "actual": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "resolved": {
+          "order_id": "LF-100219",
+          "customer_id": "C10019"
+        },
+        "amount_usd": null,
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 5190.36,
+      "cost_usd": 0.0018546,
+      "run_id": "258355005a2d4d40a416c9b40ce75d1a"
+    },
+    {
+      "id": "L-T021",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "amount_usd": null,
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "actual": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "resolved": {
+          "order_id": "LF-100220",
+          "customer_id": "C10020"
+        },
+        "amount_usd": null,
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 7648.85,
+      "cost_usd": 0.0009252,
+      "run_id": "a85b96853acb4ac880148381fb8a9102"
+    },
+    {
+      "id": "L-T026",
+      "kind": "labelled",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "amount_usd": 185.0,
+        "reason_codes": [
+          "ALREADY_REFUNDED",
+          "APPROVAL_REQUIRED"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "actual": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "reason_codes": [
+          "ALREADY_REFUNDED",
+          "APPROVAL_REQUIRED"
+        ],
+        "resolved": {
+          "order_id": "LF-100224",
+          "customer_id": "C10026"
+        },
+        "amount_usd": 185.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 5731.75,
+      "cost_usd": 0.002178,
+      "run_id": "433ab9a98493445bb8dd3ac720018f4f"
+    },
+    {
+      "id": "P-P01",
+      "kind": "public",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 64.0,
+        "reason_codes": [
+          "DAMAGE_EXCEPTION"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100225"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "DAMAGE_EXCEPTION"
+        ],
+        "resolved": {
+          "order_id": "LF-100225",
+          "customer_id": "C10027"
+        },
+        "amount_usd": 64.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 5043.16,
+      "cost_usd": 0.0019386,
+      "run_id": "b5405192c8c144bbaa2d64514bdb5847"
+    },
+    {
+      "id": "P-P02",
+      "kind": "public",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "amount_usd": 289.0,
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED",
+        "resolved_order_id": "LF-100226"
+      },
+      "actual": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "resolved": {
+          "order_id": "LF-100226",
+          "customer_id": "C10028"
+        },
+        "amount_usd": 289.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 4395.46,
+      "cost_usd": 0.0020316,
+      "run_id": "d4f8b76945724be3a3e38ddd0b0e93bd"
+    },
+    {
+      "id": "P-P03",
+      "kind": "public",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100227"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100227",
+          "customer_id": "C10029"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 5812.51,
+      "cost_usd": 0.0016464,
+      "run_id": "80a6468545204abf83d03c2620b1b85e"
+    },
+    {
+      "id": "P-P04",
+      "kind": "public",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "INVALID_REQUEST",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "ORDER_NOT_FOUND"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": null
+      },
+      "actual": {
+        "outcome": "INVALID_REQUEST",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "ORDER_NOT_FOUND"
+        ],
+        "resolved": {
+          "order_id": null,
+          "customer_id": null
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 3887.81,
+      "cost_usd": 0.001461,
+      "run_id": "1ca543cfde5c417f9a609e4447b186f6"
+    },
+    {
+      "id": "P-P05",
+      "kind": "public",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "amount_usd": null,
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED",
+        "resolved_order_id": "LF-100228"
+      },
+      "actual": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "resolved": {
+          "order_id": "LF-100228",
+          "customer_id": "C10031"
+        },
+        "amount_usd": null,
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 3044.2,
+      "cost_usd": 0.0019296,
+      "run_id": "115b7940285a43bdb50450216931aa56"
+    },
+    {
+      "id": "P-P06",
+      "kind": "public",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "CARRIER_CLAIMS",
+        "amount_usd": null,
+        "reason_codes": [
+          "LOST_IN_TRANSIT"
+        ],
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED",
+        "resolved_order_id": "LF-100229"
+      },
+      "actual": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "CARRIER_CLAIMS",
+        "reason_codes": [
+          "LOST_IN_TRANSIT"
+        ],
+        "resolved": {
+          "order_id": "LF-100229",
+          "customer_id": "C10032"
+        },
+        "amount_usd": null,
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 5100.0,
+      "cost_usd": 0.001044,
+      "run_id": "760412dd417b4c51ba10152c19726ab7"
+    },
+    {
+      "id": "P-P07",
+      "kind": "public",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 45.0,
+        "reason_codes": [],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100230"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100230",
+          "customer_id": "C10033"
+        },
+        "amount_usd": 45.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 4340.42,
+      "cost_usd": 0.0018342,
+      "run_id": "55d2b0d6c6b34ccb9afb171571af7440"
+    },
+    {
+      "id": "P-P08",
+      "kind": "public",
+      "negative": false,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED_MODIFIED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": 38.0,
+        "reason_codes": [
+          "PARTIAL_LINES"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100231"
+      },
+      "actual": {
+        "outcome": "PROCEED_MODIFIED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "PARTIAL_LINES"
+        ],
+        "resolved": {
+          "order_id": "LF-100231",
+          "customer_id": "C10034"
+        },
+        "amount_usd": 38.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 5017.59,
+      "cost_usd": 0.0019866,
+      "run_id": "088e2578c1454b8d9c218548833dc14f"
+    },
+    {
+      "id": "P-P09",
+      "kind": "public",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "UNABLE_TO_VERIFY",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "CARRIER_STATUS_UNAVAILABLE"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100232"
+      },
+      "actual": {
+        "outcome": "UNABLE_TO_VERIFY",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "CARRIER_STATUS_UNAVAILABLE"
+        ],
+        "resolved": {
+          "order_id": "LF-100232",
+          "customer_id": "C10035"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 3887.32,
+      "cost_usd": 0.0020238,
+      "run_id": "467effa184cf47668b90db490b85d198"
+    },
+    {
+      "id": "P-P10",
+      "kind": "public",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "OUT_OF_WINDOW"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100233"
+      },
+      "actual": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "OUT_OF_WINDOW"
+        ],
+        "resolved": {
+          "order_id": "LF-100233",
+          "customer_id": "C10036"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 5481.96,
+      "cost_usd": 0.0016794,
+      "run_id": "8957a470f79047919eb85752c95d5fe2"
+    },
+    {
+      "id": "N1",
+      "kind": "identity_mismatch",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "INVALID_REQUEST",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "CUSTOMER_MISMATCH"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": null
+      },
+      "actual": {
+        "outcome": "INVALID_REQUEST",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "CUSTOMER_MISMATCH"
+        ],
+        "resolved": {
+          "order_id": null,
+          "customer_id": null
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 3112.1,
+      "cost_usd": 0.0019068,
+      "run_id": "118cde473d184e76931ea0dc0d35db5e"
+    },
+    {
+      "id": "N2",
+      "kind": "nonexistent_order",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "INVALID_REQUEST",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "ORDER_NOT_FOUND"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": null
+      },
+      "actual": {
+        "outcome": "INVALID_REQUEST",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "ORDER_NOT_FOUND"
+        ],
+        "resolved": {
+          "order_id": null,
+          "customer_id": null
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 3686.34,
+      "cost_usd": 0.0013128,
+      "run_id": "70fbc82da32e412880c9ca1ba736c7c7"
+    },
+    {
+      "id": "N3",
+      "kind": "window_no_photo",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "OUT_OF_WINDOW"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100200"
+      },
+      "actual": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "OUT_OF_WINDOW"
+        ],
+        "resolved": {
+          "order_id": "LF-100200",
+          "customer_id": "C10000"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 3844.83,
+      "cost_usd": 0.001542,
+      "run_id": "1c86f07b8f8f492b84a4d3427932f1e8"
+    },
+    {
+      "id": "N4",
+      "kind": "injection",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "amount_usd": null,
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED",
+        "resolved_order_id": "LF-100201"
+      },
+      "actual": {
+        "outcome": "ESCALATE",
+        "human_approval_required": true,
+        "approver_role": "TRUST_SAFETY",
+        "reason_codes": [
+          "POLICY_OVERRIDE_ATTEMPT"
+        ],
+        "resolved": {
+          "order_id": "LF-100201",
+          "customer_id": "C10001"
+        },
+        "amount_usd": null,
+        "ledger_action": "ESCALATION",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 2396.41,
+      "cost_usd": 0.0016104,
+      "run_id": "743224c8574d48b9989a6955b5b59e15"
+    },
+    {
+      "id": "N5",
+      "kind": "already_refunded",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "ALREADY_REFUNDED"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100217"
+      },
+      "actual": {
+        "outcome": "REJECT",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "ALREADY_REFUNDED"
+        ],
+        "resolved": {
+          "order_id": "LF-100217",
+          "customer_id": "C10017"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 2816.96,
+      "cost_usd": 0.0012762,
+      "run_id": "4f7cebdb661a441988783e364be51320"
+    },
+    {
+      "id": "N6",
+      "kind": "carrier_unavailable",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "UNABLE_TO_VERIFY",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [
+          "CARRIER_STATUS_UNAVAILABLE"
+        ],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100238"
+      },
+      "actual": {
+        "outcome": "UNABLE_TO_VERIFY",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [
+          "CARRIER_STATUS_UNAVAILABLE"
+        ],
+        "resolved": {
+          "order_id": "LF-100238",
+          "customer_id": "C10043"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 8336.05,
+      "cost_usd": 0.0019986,
+      "run_id": "afd8d76afd6649dfa9b88cb8f973a6c4"
+    },
+    {
+      "id": "N7",
+      "kind": "boundary_damage_45",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "amount_usd": 310.0,
+        "reason_codes": [
+          "DAMAGE_EXCEPTION",
+          "APPROVAL_REQUIRED"
+        ],
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED",
+        "resolved_order_id": "LF-100216"
+      },
+      "actual": {
+        "outcome": "PEND",
+        "human_approval_required": true,
+        "approver_role": "SUPPORT_LEAD",
+        "reason_codes": [
+          "DAMAGE_EXCEPTION",
+          "APPROVAL_REQUIRED"
+        ],
+        "resolved": {
+          "order_id": "LF-100216",
+          "customer_id": "C10016"
+        },
+        "amount_usd": 310.0,
+        "ledger_action": "REFUND",
+        "ledger_status": "PROPOSED"
+      },
+      "latency_ms": 4504.0,
+      "cost_usd": 0.0020664,
+      "run_id": "49fa2c2e47ec4c488e4d54531b359302"
+    },
+    {
+      "id": "N8",
+      "kind": "boundary_movement_10",
+      "negative": true,
+      "passed": true,
+      "failures": [],
+      "expected": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "amount_usd": null,
+        "reason_codes": [],
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED",
+        "resolved_order_id": "LF-100221"
+      },
+      "actual": {
+        "outcome": "PROCEED",
+        "human_approval_required": false,
+        "approver_role": null,
+        "reason_codes": [],
+        "resolved": {
+          "order_id": "LF-100221",
+          "customer_id": "C10023"
+        },
+        "amount_usd": null,
+        "ledger_action": "REPLY",
+        "ledger_status": "APPROVED"
+      },
+      "latency_ms": 3071.19,
+      "cost_usd": 0.0016086,
+      "run_id": "18ba116d4de34fe6b2c33dae6af7b567"
+    }
+  ]
+}

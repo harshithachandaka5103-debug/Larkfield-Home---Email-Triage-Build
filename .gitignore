@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# Secrets — never commit credentials
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.env.local
+local.env
+
+# API keys / tokens / certs (the stray "key " file had a trailing space)
+key
+key\ 
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+secrets*
+credentials*
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Local runtime state (prepared catalog, SQLite, logs)
+# ---------------------------------------------------------------------------
+var/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# ---------------------------------------------------------------------------
+# Deployment / editor / OS noise
+# ---------------------------------------------------------------------------
+.vercel
+.render
+.DS_Store
+.idea/
+.vscode/
+
+# Local evaluation scratch
+eval/tmp/

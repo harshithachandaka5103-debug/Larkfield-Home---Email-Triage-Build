@@ -2,12 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Artefact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artefact — Larkfield Home Email Triage</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+           max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { border-bottom: 2px solid #8884; padding-bottom: .4rem; }
+    h2 { margin-top: 1.8rem; }
+    code { background: #8882; padding: .1rem .3rem; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: .6rem 0; }
+    th, td { border: 1px solid #8886; padding: .35rem .5rem; text-align: left; }
+    .win { color: #1a7f37; font-weight: 600; }
+    .muted { color: #888; }
+    ul { padding-left: 1.2rem; }
+  </style>
 </head>
 <body>
-  <p>
-    Fill this file with the written deliverable your problem brief asks for (for example, a
-    Reconciliation Report). The grader reads this exact file — do not rename or move it.
-  </p>
+  <h1>Artefact — Larkfield Home Email Triage</h1>
+  <p class="muted">Numbers come from the committed files in <code>eval/results/</code> and from
+  <code>python scripts/prepare_data.py</code> (facts in <code>var/prep_report.json</code>).</p>
+
+  <h2>What preparing the data found and did</h2>
+  <p>Raw vs usable: <strong>53 customers, 49 order rows → 47 unique orders, 57 order lines,
+  47 shipments, 3 issued refunds</strong>. Preparation reads <code>assessment_data/</code> without
+  editing it and writes a normalized catalog plus a data-quality report.</p>
+  <ul>
+    <li><strong>Duplicate order rows</strong>: LF-100216, LF-100239 (deduped); <strong>LF-100223 absent</strong>.</li>
+    <li><strong>Referential integrity clean</strong>: no orphans; every order has ≥1 line and exactly 1 shipment.</li>
+    <li><strong>Order totals reconcile</strong> to Σ(qty×unit_price), 0 mismatches.</li>
+    <li><strong>6 customers have no orders</strong> (C10021, C10022, C10025, C10030, C10041, C10042).</li>
+    <li><strong>23 person names repeat across customer ids</strong> → identity keys on email, never name.</li>
+    <li><strong>Order-id formats</strong> in 40 emails: LF-###### 16, LF###### 10, #100xxx 7, order 100xxx 7.</li>
+    <li><strong>8/40 senders</strong> had whitespace and/or uppercase.</li>
+    <li><strong>Dirty money</strong> (USD 24.00, $129.00, plain) and <strong>mixed dates</strong> (ISO + DD/MM/YYYY).</li>
+    <li><strong>Carrier states</strong>: 34 DELIVERED, 10 IN_TRANSIT, 3 UNAVAILABLE.</li>
+    <li><strong>Stale-tracking anomalies</strong> (last_event before shipped_at) on LF-100210/211/229/239.</li>
+    <li><strong>Forwarded duplicates</strong>: T027=T002, T028=T005, T029=T009, T030=T014.</li>
+  </ul>
+  <p>Did: deduped orders; normalized emails, order ids, money to integer cents, dates; indexed
+  customer/order/line/shipment/refund; emitted catalog + report.</p>
+
+  <h2>Policy used</h2>
+  <p><strong>RP-3.2 v3.2</strong> is the only governing document. The help-centre FAQ is
+  <strong>superseded</strong> (14-day / $250 rules conflict and RP-3.2 replaces earlier guidance).
+  The warehouse document is <strong>out of scope</strong>. Only reason codes defined in RP-3.2 are used.</p>
+
+  <h3>Open-rule decisions</h3>
+  <ul>
+    <li>Exactly <code>$150.00</code> needs <strong>no</strong> approval; <code>&gt; $150.00</code> pends on a Support Lead.</li>
+    <li>Lost-in-transit is strictly <code>&gt; 10</code> days; exactly 10 is not lost.</li>
+    <li>The 45-day damage window is inclusive and changes only the window; authority still applies.</li>
+    <li>Delivery/shipping fees are not refunded; refund = affected order-line value.</li>
+    <li>Any ISSUED refund on the order is flagged <code>ALREADY_REFUNDED</code> and subtracted; fully refunded line → REJECT.</li>
+    <li>Prompt-injection / override is checked before identity and refund logic.</li>
+    <li>Refund/return/delivery ask with no resolvable order → <code>INVALID_REQUEST</code> + <code>ORDER_NOT_FOUND</code>.</li>
+    <li>"Never arrived" conflicting with a DELIVERED carrier scan → <code>UNABLE_TO_VERIFY</code>.</li>
+  </ul>
+
+  <h2>Evaluation before and after one change</h2>
+  <p><strong>Pass rule:</strong> outcome, <code>human_approval_required</code> and
+  <code>approver_role</code> match exactly; ledger amount within $0.01 when expected; every
+  expected reason code present; ledger action/status and resolved order match when specified.</p>
+  <ul>
+    <li><strong>Change:</strong> enable RP-3.2 §2.6 — damaged/faulty within 31–45 days with a photo
+      (<code>ENABLE_DAMAGE_EXTENSION</code>, <code>src/policy.py</code>).</li>
+    <li><strong>Before</strong> (<code>before_20261209T062152Z.json</code>): <strong>30/33 (90.9%)</strong>;
+      failures T001, P01, authored N7.</li>
+    <li><strong>After</strong> (<code>after_20261209T062148Z.json</code>): <span class="win">33/33 (100%)</span>,
+      including <strong>13/13 negatives</strong> across 8 kinds.</li>
+    <li><strong>LLM run</strong> (<code>llm_20261209T062447Z.json</code>): also 33/33.</li>
+    <li>Decision/ledger checks pass: approve then reject keeps one ledger row; reject settles;
+      auto-approved runs need no human.</li>
+  </ul>
+
+  <h2>Cost and latency (measured)</h2>
+  <ol>
+    <li>Token counts and <code>usage.cost</code> are read per call from the Cadra proxy; env pricing is the fallback.</li>
+    <li>Median latency <strong>4,728 ms/request</strong> (p90 6,963 ms) with the LLM; deterministic mode ~0.9 ms/request.</li>
+    <li>Total model spend for 33 tickets <strong>$0.05037</strong>; <strong>median cost $0.00168 per request</strong>.</li>
+  </ol>
+
+  <h2>What is not built</h2>
+  <ul>
+    <li>SQLite is single-instance; no horizontal scaling or multi-writer support (Postgres store is the next step). Deployment target deferred.</li>
+    <li>No refund execution, no outbound email, no attachment content analysis (photo presence only).</li>
+    <li>No cross-ticket dedupe for forwarded duplicates, no reviewer dashboard, no auth (per contract).</li>
+    <li>No end-to-end fixture at exactly $150.00 (no such line in the data); the boundary is enforced in integer cents in <code>src/policy.py</code>.</li>
+  </ul>
 </body>
 </html>

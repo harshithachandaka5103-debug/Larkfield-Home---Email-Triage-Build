@@ -1,0 +1,38 @@
+# Render blueprint for the Larkfield Home Email Triage service.
+# Dashboard: New > Blueprint > point at this repo. Set CADRA_TOKEN when prompted.
+#
+# SQLite note: the free plan has an ephemeral filesystem, so runs/ledger reset on
+# redeploy. For durable SQLite, upgrade the instance and add a disk:
+#   disk:
+#     name: larkfield-data
+#     mountPath: /var/data
+#     sizeGB: 1
+#   and change CATALOG_PATH=/var/data/catalog.json, DATABASE_PATH=/var/data/app.db
+services:
+  - type: web
+    name: larkfield-email-triage
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scripts/prepare_data.py && python scripts/serve.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: LLM_ENABLED
+        value: "1"
+      - key: CADRA_MODEL
+        value: cadra
+      - key: CADRA_PROXY_URL
+        value: https://proxy.cadra.info/v1
+      # Secret: entered in the Render dashboard, never committed to git.
+      - key: CADRA_TOKEN
+        sync: false
+      - key: ENABLE_DAMAGE_EXTENSION
+        value: "1"
+      - key: CATALOG_PATH
+        value: var/catalog.json
+      - key: DATABASE_PATH
+        value: var/app.db

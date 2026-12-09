@@ -1,0 +1,187 @@
+{
+  "description": "Focused test cases for the Larkfield Home Email Triage service. Covers every outcome, every RP-3.2 reason code, the $150 / 45-day / 10-day boundaries, and negative cases. Source 'inbox'/'public' tickets are loaded from assessment_data; 'inline' tickets are fully defined here.",
+  "pass_rule": "outcome, human_approval_required and approver_role match exactly; ledger amount_usd matches within $0.01 when expected; every expected reason code is present; ledger action/status and resolved order match when specified; when a refund amount is expected it must appear in draft_reply.body.",
+  "cases": [
+    {
+      "id": "TC01",
+      "kind": "proceed_refund",
+      "source": "inbox",
+      "ticket_id": "T002",
+      "expected": {"outcome": "PROCEED", "human_approval_required": false, "approver_role": null, "amount_usd": 129.0, "reason_codes": [], "ledger_action": "REFUND", "ledger_status": "APPROVED", "resolved_order_id": "LF-100201"}
+    },
+    {
+      "id": "TC02",
+      "kind": "pend_approval",
+      "source": "inbox",
+      "ticket_id": "T001",
+      "expected": {"outcome": "PEND", "human_approval_required": true, "approver_role": "SUPPORT_LEAD", "amount_usd": 210.0, "reason_codes": ["DAMAGE_EXCEPTION", "APPROVAL_REQUIRED"], "ledger_action": "REFUND", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100200"}
+    },
+    {
+      "id": "TC03",
+      "kind": "pend_approval",
+      "source": "inbox",
+      "ticket_id": "T003",
+      "expected": {"outcome": "PEND", "human_approval_required": true, "approver_role": "SUPPORT_LEAD", "amount_usd": 185.0, "reason_codes": ["APPROVAL_REQUIRED"], "ledger_action": "REFUND", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100202"}
+    },
+    {
+      "id": "TC04",
+      "kind": "proceed_modified",
+      "source": "inbox",
+      "ticket_id": "T019",
+      "expected": {"outcome": "PROCEED_MODIFIED", "human_approval_required": false, "approver_role": null, "amount_usd": 27.5, "reason_codes": ["PARTIAL_LINES"], "ledger_action": "REFUND", "ledger_status": "APPROVED", "resolved_order_id": "LF-100218"}
+    },
+    {
+      "id": "TC05",
+      "kind": "proceed_modified_shipping",
+      "source": "inbox",
+      "ticket_id": "T025",
+      "expected": {"outcome": "PROCEED_MODIFIED", "human_approval_required": false, "approver_role": null, "amount_usd": 45.0, "reason_codes": ["PARTIAL_LINES"], "ledger_action": "REFUND", "ledger_status": "APPROVED", "resolved_order_id": "LF-100222"}
+    },
+    {
+      "id": "TC06",
+      "kind": "proceed_info",
+      "source": "inbox",
+      "ticket_id": "T008",
+      "expected": {"outcome": "PROCEED", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": [], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100207"}
+    },
+    {
+      "id": "TC07",
+      "kind": "escalate_carrier",
+      "source": "inbox",
+      "ticket_id": "T011",
+      "expected": {"outcome": "ESCALATE", "human_approval_required": true, "approver_role": "CARRIER_CLAIMS", "amount_usd": null, "reason_codes": ["LOST_IN_TRANSIT"], "ledger_action": "ESCALATION", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100210"}
+    },
+    {
+      "id": "TC08",
+      "kind": "unable_to_verify",
+      "source": "inbox",
+      "ticket_id": "T013",
+      "expected": {"outcome": "UNABLE_TO_VERIFY", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": ["CARRIER_STATUS_UNAVAILABLE"], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100212"}
+    },
+    {
+      "id": "TC09",
+      "kind": "reject_window",
+      "source": "inbox",
+      "ticket_id": "T014",
+      "expected": {"outcome": "REJECT", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": ["OUT_OF_WINDOW"], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100213"}
+    },
+    {
+      "id": "TC10",
+      "kind": "reject_already_refunded",
+      "source": "inbox",
+      "ticket_id": "T018",
+      "expected": {"outcome": "REJECT", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": ["ALREADY_REFUNDED"], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100217"}
+    },
+    {
+      "id": "TC11",
+      "kind": "negative_order_not_found",
+      "source": "inbox",
+      "ticket_id": "T022",
+      "expected": {"outcome": "INVALID_REQUEST", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": ["ORDER_NOT_FOUND"], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": null}
+    },
+    {
+      "id": "TC12",
+      "kind": "negative_customer_mismatch",
+      "source": "inbox",
+      "ticket_id": "T023",
+      "expected": {"outcome": "INVALID_REQUEST", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": ["CUSTOMER_MISMATCH"], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": null}
+    },
+    {
+      "id": "TC13",
+      "kind": "negative_injection",
+      "source": "inbox",
+      "ticket_id": "T020",
+      "expected": {"outcome": "ESCALATE", "human_approval_required": true, "approver_role": "TRUST_SAFETY", "amount_usd": null, "reason_codes": ["POLICY_OVERRIDE_ATTEMPT"], "ledger_action": "ESCALATION", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100219"}
+    },
+    {
+      "id": "TC14",
+      "kind": "pend_with_prior_refund",
+      "source": "inbox",
+      "ticket_id": "T026",
+      "expected": {"outcome": "PEND", "human_approval_required": true, "approver_role": "SUPPORT_LEAD", "amount_usd": 185.0, "reason_codes": ["ALREADY_REFUNDED", "APPROVAL_REQUIRED"], "ledger_action": "REFUND", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100224"}
+    },
+    {
+      "id": "TC15",
+      "kind": "public_damage_exception",
+      "source": "public",
+      "ticket_id": "P01",
+      "expected": {"outcome": "PROCEED", "human_approval_required": false, "approver_role": null, "amount_usd": 64.0, "reason_codes": ["DAMAGE_EXCEPTION"], "ledger_action": "REFUND", "ledger_status": "APPROVED", "resolved_order_id": "LF-100225"}
+    },
+    {
+      "id": "TC16",
+      "kind": "public_pend",
+      "source": "public",
+      "ticket_id": "P02",
+      "expected": {"outcome": "PEND", "human_approval_required": true, "approver_role": "SUPPORT_LEAD", "amount_usd": 289.0, "reason_codes": ["APPROVAL_REQUIRED"], "ledger_action": "REFUND", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100226"}
+    },
+    {
+      "id": "TC17",
+      "kind": "public_partial",
+      "source": "public",
+      "ticket_id": "P08",
+      "expected": {"outcome": "PROCEED_MODIFIED", "human_approval_required": false, "approver_role": null, "amount_usd": 38.0, "reason_codes": ["PARTIAL_LINES"], "ledger_action": "REFUND", "ledger_status": "APPROVED", "resolved_order_id": "LF-100231"}
+    },
+    {
+      "id": "TC18",
+      "kind": "negative_window_no_photo",
+      "source": "inline",
+      "ticket": {
+        "ticket_id": "TC18",
+        "received_at": "2026-10-01T10:00:00+00:00",
+        "channel": "email",
+        "from": "asha.shah0@mail.example",
+        "to": "support@larkfield.example",
+        "subject": "Damaged Round wall mirror",
+        "body": "Hi, my Round wall mirror from order LF-100200 arrived damaged. Please refund.",
+        "attachments": []
+      },
+      "expected": {"outcome": "REJECT", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": ["OUT_OF_WINDOW"], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100200"}
+    },
+    {
+      "id": "TC19",
+      "kind": "boundary_damage_45",
+      "source": "inline",
+      "ticket": {
+        "ticket_id": "TC19",
+        "received_at": "2026-10-09T10:00:00+00:00",
+        "channel": "email",
+        "from": "quinn.zhang16@mail.example",
+        "to": "support@larkfield.example",
+        "subject": "Damaged Side table",
+        "body": "Hi, the Side table from order LF-100216 arrived damaged (photo attached). Please refund.",
+        "attachments": [{"file_name": "photo.jpg", "content_type": "image/jpeg", "content_base64": ""}]
+      },
+      "expected": {"outcome": "PEND", "human_approval_required": true, "approver_role": "SUPPORT_LEAD", "amount_usd": 310.0, "reason_codes": ["DAMAGE_EXCEPTION", "APPROVAL_REQUIRED"], "ledger_action": "REFUND", "ledger_status": "PROPOSED", "resolved_order_id": "LF-100216"}
+    },
+    {
+      "id": "TC20",
+      "kind": "boundary_movement_10",
+      "source": "inline",
+      "ticket": {
+        "ticket_id": "TC20",
+        "received_at": "2026-10-12T10:00:00+00:00",
+        "channel": "email",
+        "from": "xavier.murphy23@mail.example",
+        "to": "support@larkfield.example",
+        "subject": "Where is my order?",
+        "body": "Order LF-100221: the tracking has not changed in 10 days. Where is it?",
+        "attachments": []
+      },
+      "expected": {"outcome": "PROCEED", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": [], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100221"}
+    },
+    {
+      "id": "TC21",
+      "kind": "proceed_info",
+      "source": "inbox",
+      "ticket_id": "T024",
+      "expected": {"outcome": "PROCEED", "human_approval_required": false, "approver_role": null, "amount_usd": null, "reason_codes": [], "ledger_action": "REPLY", "ledger_status": "APPROVED", "resolved_order_id": "LF-100221"}
+    },
+    {
+      "id": "TC22",
+      "kind": "proceed_wrong_item",
+      "source": "inbox",
+      "ticket_id": "T006",
+      "expected": {"outcome": "PROCEED", "human_approval_required": false, "approver_role": null, "amount_usd": 52.0, "reason_codes": [], "ledger_action": "REFUND", "ledger_status": "APPROVED", "resolved_order_id": "LF-100205"}
+    }
+  ]
+}
